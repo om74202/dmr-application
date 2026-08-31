@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "bun run --watch index.js",
+    "build": "bun build ./index.js --outdir ./dist --target bun",
     "db:push": "prisma db push",
     "db:seed": "bunx prisma db seed",
     "db:studio": "prisma studio"

@@ -758,11 +758,11 @@ async function handleHistoryDateChange(nextDate) {
 >
   Download Excel
 </button>
-
 <button
   type="button"
-  className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 inline-flex items-center gap-2"
+  className="hidden rounded-xl  bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed hover:bg-indigo-700 inline-flex items-center  gap-2"
   onClick={() => setUsersOpen(true)}
+  disabled={true}
 >
   <UserPlus className="h-4 w-4" />
   Users

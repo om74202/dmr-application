@@ -9,19 +9,10 @@ import authRoute from "./route/authRoutes.js";
 import { prisma } from "./lib/prismaClient.js";
 import cookieParser from "cookie-parser";
 import { requireAuth } from "./middleware/requireAuth.js";
-const allowedOrigins = [
-  "http://localhost:5173",  // Vite
-  "http://localhost:3001",  // if you use another port for frontend dev 
-  process.env.FRONTEND_URL, // production
-].filter(Boolean);
 
 const app = express();
 app.use(cors({
-  origin: (origin, cb) => {
-    if (!origin) return cb(null, true); // allow Postman/curl
-    if (allowedOrigins.includes(origin)) return cb(null, true);
-    return cb(new Error("Not allowed by CORS"));
-  },
+  origin: true,
   credentials: true,
 }));
 app.use(cookieParser());
